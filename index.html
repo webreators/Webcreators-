@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebCreators | Web Development & Educational Platforms</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            lime: '#65D30F',
+                            bright: '#72EE0A',
+                            dark: '#0f140a',
+                            black: '#0A0D08',
+                            gray: '#181E15',
+                            card: '#141A11'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0A0D08;
+            color: #E2E8F0;
+        }
+        .glow-lime {
+            box-shadow: 0 0 35px -5px rgba(101, 211, 15, 0.35);
+        }
+        .glow-lime-sm {
+            box-shadow: 0 0 15px -3px rgba(101, 211, 15, 0.25);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #72EE0A 0%, #FFFFFF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .border-lime-glow {
+            border-color: rgba(101, 211, 15, 0.3);
+        }
+        .border-lime-glow:hover {
+            border-color: rgba(101, 211, 15, 0.8);
+            box-shadow: 0 0 20px rgba(101, 211, 15, 0.2);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-lime selection:text-black">
+
+    <!-- Navigation Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-brand-black/80 backdrop-blur-md border-b border-white/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 bg-brand-lime rounded-xl flex items-center justify-center p-2 transition-transform duration-300 group-hover:scale-105 shadow-md shadow-brand-lime/20">
+                    <!-- Accurate SVG vector for the WebCreators 'W' logo -->
+                    <svg viewBox="0 0 400 400" class="w-full h-full fill-black overflow-visible shape-rendering-geometricPrecision">
+                        <path d="M 89,119 L 125,106 L 156,193 L 200,106 L 243,193 L 275,106 L 311,119 L 250,294 L 200,195 L 150,294 Z" />
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xl font-extrabold tracking-tight text-white group-hover:text-brand-lime transition-colors">WebCreators</span>
+                    <span class="text-[10px] text-gray-400 tracking-wider uppercase font-semibold">Est. Aug 20, 2026</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-8 font-medium text-sm text-gray-300">
+                <a href="#about" class="hover:text-brand-lime transition-colors">About Us</a>
+                <a href="#services" class="hover:text-brand-lime transition-colors">Services</a>
+                <a href="#edtech" class="hover:text-brand-lime transition-colors">Education Solutions</a>
+                <a href="#calculator" class="hover:text-brand-lime transition-colors">Cost Estimator</a>
+                <a href="#contact" class="hover:text-brand-lime transition-colors">Contact</a>
+            </nav>
+
+            <!-- Call to Action -->
+            <div class="hidden md:flex items-center gap-4">
+                <a href="https://www.instagram.com/webcreators._ai?avpt=Zm8xa3BzeDQ0aHB5" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-brand-gray flex items-center justify-center text-gray-300 hover:text-brand-lime hover:bg-brand-gray/80 transition-all">
+                    <i class="fab fa-instagram text-lg"></i>
+                </a>
+                <a href="#contact" class="bg-brand-lime text-black font-bold px-5 py-2.5 rounded-xl hover:bg-brand-bright transition-all transform hover:-translate-y-0.5 shadow-lg shadow-brand-lime/20">
+                    Get Started
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobile-menu-btn" aria-label="Toggle Navigation Menu" class="md:hidden text-gray-300 hover:text-white text-2xl focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-gray/95 backdrop-blur-xl border-b border-white/10 px-6 py-6 space-y-4">
+            <a href="#about" class="block text-gray-200 hover:text-brand-lime font-medium">About Us</a>
+            <a href="#services" class="block text-gray-200 hover:text-brand-lime font-medium">Services</a>
+            <a href="#edtech" class="block text-gray-200 hover:text-brand-lime font-medium">Education Platforms</a>
+            <a href="#calculator" class="block text-gray-200 hover:text-brand-lime font-medium">Cost Estimator</a>
+            <a href="#contact" class="block text-gray-200 hover:text-brand-lime font-medium">Contact Us</a>
+            <div class="pt-4 border-t border-white/10 flex items-center gap-4">
+                <a href="https://www.instagram.com/webcreators._ai?avpt=Zm8xa3BzeDQ0aHB5" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-lg bg-brand-black flex items-center justify-center text-brand-lime">
+                    <i class="fab fa-instagram text-xl"></i>
+                </a>
+                <a href="mailto:webcreators.ui@gmail.com" class="w-10 h-10 rounded-lg bg-brand-black flex items-center justify-center text-brand-lime">
+                    <i class="fas fa-envelope text-xl"></i>
+                </a>
+                <a href="#contact" class="flex-1 bg-brand-lime text-black font-bold text-center py-2.5 rounded-lg">Get Started</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-36 pb-20 md:pt-48 md:pb-32 overflow-hidden">
+        <!-- Background Ambient Glow -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-brand-lime/15 rounded-full blur-[140px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-gray border border-brand-lime/30 text-brand-lime text-xs sm:text-sm font-semibold mb-8 animate-pulse">
+                <span class="w-2 h-2 rounded-full bg-brand-lime"></span>
+                Next-Gen Websites & EdTech Solutions for Everyone
+            </div>
+
+            <!-- Main Heading -->
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white mb-6 leading-tight">
+                We Build Websites & <br class="hidden sm:inline" />
+                <span class="text-gradient">Education Sites For Everyone</span>
+            </h1>
+
+            <p class="max-w-3xl mx-auto text-lg sm:text-xl text-gray-400 mb-10 font-normal leading-relaxed">
+                Empowering businesses, educators, and institutions with high-performance digital experiences. Crafting custom platforms engineered for engagement and scale.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#contact" class="w-full sm:w-auto bg-brand-lime text-black font-extrabold text-base px-8 py-4 rounded-xl hover:bg-brand-bright transition-all transform hover:-translate-y-1 glow-lime text-center">
+                    Start Your Project
+                    <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+                <a href="#calculator" class="w-full sm:w-auto bg-brand-gray hover:bg-brand-gray/80 border border-white/10 text-white font-semibold text-base px-8 py-4 rounded-xl transition-all text-center">
+                    Estimate Project Cost
+                </a>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 pt-12 border-t border-white/10 max-w-4xl mx-auto">
+                <div>
+                    <p class="text-3xl font-extrabold text-brand-lime">100%</p>
+                    <p class="text-xs text-gray-400 uppercase tracking-wider mt-1">Custom Built</p>
+                </div>
+                <div>
+                    <p class="text-3xl font-extrabold text-white">Aug 20, 2026</p>
+                    <p class="text-xs text-gray-400 uppercase tracking-wider mt-1">Founded Date</p>
+                </div>
+                <div>
+                    <p class="text-3xl font-extrabold text-brand-lime">LMS / EdTech</p>
+                    <p class="text-xs text-gray-400 uppercase tracking-wider mt-1">Specialization</p>
+                </div>
+                <div>
+                    <p class="text-3xl font-extrabold text-white">24/7</p>
+                    <p class="text-xs text-gray-400 uppercase tracking-wider mt-1">Dedicated Support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Story / About Section -->
+    <section id="about" class="py-20 bg-brand-gray/50 border-y border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="inline-block px-3 py-1 rounded-md bg-brand-lime/10 text-brand-lime text-xs font-bold uppercase tracking-widest">
+                        Who We Are
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-snug">
+                        Architects of Accessible Digital Experience & Online Learning
+                    </h2>
+                    <p class="text-gray-300 text-base leading-relaxed">
+                        Founded on <strong class="text-white">August 20, 2026</strong>, <strong class="text-brand-lime">WebCreators</strong> was built with a singular mission: to make powerful, beautiful, and functional websites and educational platforms accessible to everyone. 
+                    </p>
+                    <p class="text-gray-400 text-base leading-relaxed">
+                        Whether you are a business looking for a sleek corporate presence or an educator aiming to reach students globally with quizzes, courses, and interactive portals, our team delivers custom solutions designed for impact.
+                    </p>
+
+                    <div class="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="flex items-start gap-3 p-4 bg-brand-card rounded-xl border border-white/5">
+                            <i class="fas fa-laptop-code text-brand-lime text-xl mt-1"></i>
+                            <div>
+                                <h3 class="font-bold text-white text-sm">Tailored Web Dev</h3>
+                                <p class="text-xs text-gray-400 mt-0.5">High performance & mobile responsive.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 bg-brand-card rounded-xl border border-white/5">
+                            <i class="fas fa-graduation-cap text-brand-lime text-xl mt-1"></i>
+                            <div>
+                                <h3 class="font-bold text-white text-sm">EdTech Platforms</h3>
+                                <p class="text-xs text-gray-400 mt-0.5">LMS, quizzes, and student portals.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Card with Logo Display -->
+                <div class="relative">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-brand-lime to-emerald-500 rounded-3xl opacity-30 blur-xl"></div>
+                    <div class="relative bg-brand-card border border-white/10 rounded-3xl p-8 sm:p-12 text-center space-y-6">
+                        <div class="w-36 h-36 bg-brand-lime rounded-3xl mx-auto flex items-center justify-center p-6 shadow-2xl shadow-brand-lime/40">
+                            <!-- SVG logo -->
+                            <svg viewBox="0 0 400 400" class="w-full h-full fill-black shape-rendering-geometricPrecision">
+                                <path d="M 89,119 L 125,106 L 156,193 L 200,106 L 243,193 L 275,106 L 311,119 L 250,294 L 200,195 L 150,294 Z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-3xl font-black text-white">WebCreators</h3>
+                            <p class="text-xs text-brand-lime font-mono mt-1 tracking-widest">ESTABLISHED AUGUST 20, 2026</p>
+                        </div>
+                        <div class="bg-brand-black/60 p-4 rounded-xl text-left border border-white/5 text-xs text-gray-300 space-y-2">
+                            <div class="flex justify-between border-b border-white/5 pb-2">
+                                <span class="text-gray-400">Email Contact:</span>
+                                <span class="font-medium text-white">webcreators.ui@gmail.com</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Instagram Handle:</span>
+                                <span class="font-medium text-brand-lime">@webcreators._ai</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-lime font-semibold text-sm uppercase tracking-wider">What We Provide</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-white mt-2">Comprehensive Web Services</h2>
+                <p class="text-gray-400 mt-4 text-base">From modern promotional sites to complex interactive educational ecosystems.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-brand-card p-8 rounded-2xl border border-lime-glow transition-all duration-300 hover:-translate-y-2 group">
+                    <div class="w-14 h-14 bg-brand-lime/10 rounded-xl flex items-center justify-center text-brand-lime text-2xl mb-6 group-hover:bg-brand-lime group-hover:text-black transition-colors">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Custom Website Design</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Tailor-made landing pages, business portals, and e-commerce websites designed to capture audience attention and convert visitors.
+                    </p>
+                    <ul class="space-y-2 text-xs text-gray-300">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-brand-lime"></i> Fully Responsive Layouts</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-brand-lime"></i> SEO Optimized Architecture</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-brand-lime"></i> Fast Load Speed</li>
+                    </ul>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-brand-card p-8 rounded-2xl border border-lime-glow transition-all duration-300 hover:-translate-y-2 group relative">
+                    <div class="absolute -top-3 right-6 bg-brand-lime text-black font-bold text-[10px] uppercase px-3 py-1 rounded-full">
+                        Flagship Service
+                    </div>
+                    <div class="w-14 h-14 bg-brand-lime/10 rounded-xl flex items-center justify-center text-brand-lime text-2xl mb-6 group-hover:bg-brand-lime group-hover:text-black transition-colors">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Education & LMS Sites</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Complete digital learning solutions for schools, academies, tutors, and course creators. Make online education engaging for everyone.
+                    </p>
+                    <ul class="space-y-2 text-xs text-gray-300">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-brand-lime"></i> Course Video Hosting & Modules</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-brand-lime"></i> Interactive Quizzes & Testing</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-brand-lime"></i> Student Analytics & Dashboards</li>
+                    </ul>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-brand-card p-8 rounded-2xl border border-lime-glow transition-all duration-300 hover:-translate-y-2 group">
+                    <div class="w-14 h-14 bg-brand-lime/10 rounded-xl flex items-center justify-center text-brand-lime text-2xl mb-6 group-hover:bg-brand-lime group-hover:text-black transition-colors">
+                        <i class="fas fa-mobile-screen-button"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Web App & Tool Development</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Custom interactive web tools, SaaS dashboards, and client portals built using state-of-the-art modern technologies.
+                    </p>
+                    <ul class="space-y-2 text-xs text-gray-300">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-brand-lime"></i> Custom API Integration</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-brand-lime"></i> Secure User Authentication</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-brand-lime"></i> Real-time Data Sync</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Feature Spotlight (Interactive Prototype Preview) -->
+    <section id="edtech" class="py-20 bg-brand-gray/30 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-brand-lime font-semibold text-sm uppercase tracking-wider">EdTech Interactive Preview</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Sample Educational Module Experience</h2>
+                <p class="text-gray-400 text-sm mt-2">Here is a snippet of what we create for educators and student platforms!</p>
+            </div>
+
+            <!-- Demo Interactive Classroom Component -->
+            <div class="max-w-4xl mx-auto bg-brand-card rounded-2xl border border-brand-lime/20 overflow-hidden shadow-2xl">
+                <!-- Header of Component -->
+                <div class="bg-brand-black px-6 py-4 border-b border-white/10 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                        <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                        <span class="w-3 h-3 rounded-full bg-brand-lime"></span>
+                        <span class="ml-2 text-xs text-gray-400 font-mono">WebCreators LMS Interactive Module</span>
+                    </div>
+                    <span class="text-xs text-brand-lime font-bold">LIVE DEMO</span>
+                </div>
+
+                <!-- Interactive Quiz Body -->
+                <div class="p-6 sm:p-10" id="quiz-container">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="text-xs text-brand-lime uppercase tracking-widest font-bold" id="quiz-topic">Web Technology Quiz</span>
+                        <span class="text-xs text-gray-400" id="quiz-progress">Question 1 of 2</span>
+                    </div>
+
+                    <h3 class="text-xl sm:text-2xl font-bold text-white mb-6" id="quiz-question">
+                        What does responsive web design ensure?
+                    </h3>
+
+                    <div class="space-y-3" id="quiz-options">
+                        <button onclick="checkAnswer(0)" class="w-full text-left p-4 rounded-xl bg-brand-black border border-white/10 hover:border-brand-lime/50 text-gray-200 transition-all font-medium text-sm flex items-center justify-between">
+                            <span>A. The website adapts seamlessly to all screen sizes (mobile, tablet, desktop)</span>
+                            <i class="far fa-circle text-gray-500"></i>
+                        </button>
+                        <button onclick="checkAnswer(1)" class="w-full text-left p-4 rounded-xl bg-brand-black border border-white/10 hover:border-brand-lime/50 text-gray-200 transition-all font-medium text-sm flex items-center justify-between">
+                            <span>B. The site only works on desktop monitors</span>
+                            <i class="far fa-circle text-gray-500"></i>
+                        </button>
+                        <button onclick="checkAnswer(2)" class="w-full text-left p-4 rounded-xl bg-brand-black border border-white/10 hover:border-brand-lime/50 text-gray-200 transition-all font-medium text-sm flex items-center justify-between">
+                            <span>C. It increases loading time significantly</span>
+                            <i class="far fa-circle text-gray-500"></i>
+                        </button>
+                    </div>
+
+                    <div id="quiz-feedback" class="mt-6 hidden p-4 rounded-xl text-sm font-semibold"></div>
+
+                    <div class="mt-6 flex justify-end">
+                        <button id="next-btn" onclick="nextQuestion()" class="hidden bg-brand-lime text-black font-bold px-4 py-2 rounded-lg text-xs">
+                            Next Question <i class="fas fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Cost Calculator Section -->
+    <section id="calculator" class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-lime font-semibold text-sm uppercase tracking-wider">Instant Quote</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Estimate Your Project Cost</h2>
+                <p class="text-gray-400 mt-2">Select features to get an instant estimate tailored for your project.</p>
+            </div>
+
+            <div class="max-w-3xl mx-auto bg-brand-card border border-white/10 p-6 sm:p-10 rounded-3xl">
+                <div class="space-y-6">
+                    <!-- Project Type -->
+                    <div>
+                        <label class="block text-sm font-bold text-white mb-3">1. Select Project Type</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <button type="button" onclick="setProjectType('website', 3)" id="btn-type-website" class="calc-type p-4 rounded-xl border-2 border-brand-lime bg-brand-lime/10 text-white font-semibold text-left">
+                                <div class="text-brand-lime font-bold mb-1"><i class="fas fa-globe mr-2"></i> Custom Website</div>
+                                <div class="text-xs text-gray-400">Landing pages, business sites, portfolios</div>
+                            </button>
+                            <button type="button" onclick="setProjectType('education', 5)" id="btn-type-education" class="calc-type p-4 rounded-xl border border-white/10 bg-brand-black text-white font-semibold text-left hover:border-white/30">
+                                <div class="text-brand-lime font-bold mb-1"><i class="fas fa-graduation-cap mr-2"></i> Educational / LMS Site</div>
+                                <div class="text-xs text-gray-400">Courses, quizzes, student dashboards</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Addons / Features -->
+                    <div>
+                        <label class="block text-sm font-bold text-white mb-3">2. Select Key Features</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <label class="flex items-center gap-3 p-3 bg-brand-black rounded-xl border border-white/10 cursor-pointer hover:border-brand-lime/40">
+                                <input type="checkbox" onchange="calculateTotal()" value="1" class="calc-addon accent-brand-lime w-4 h-4">
+                                <span class="text-sm text-gray-200">User Login & Authentication (+$1)</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 bg-brand-black rounded-xl border border-white/10 cursor-pointer hover:border-brand-lime/40">
+                                <input type="checkbox" onchange="calculateTotal()" value="2" class="calc-addon accent-brand-lime w-4 h-4">
+                                <span class="text-sm text-gray-200">Interactive Quiz System (+$2)</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 bg-brand-black rounded-xl border border-white/10 cursor-pointer hover:border-brand-lime/40">
+                                <input type="checkbox" onchange="calculateTotal()" value="1" class="calc-addon accent-brand-lime w-4 h-4">
+                                <span class="text-sm text-gray-200">Custom Animations & Graphics (+$1)</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 bg-brand-black rounded-xl border border-white/10 cursor-pointer hover:border-brand-lime/40">
+                                <input type="checkbox" onchange="calculateTotal()" value="2" class="calc-addon accent-brand-lime w-4 h-4">
+                                <span class="text-sm text-gray-200">Payment Gateway Integration (+$2)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Total Cost Result -->
+                    <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs text-gray-400 uppercase tracking-widest block">Estimated Starting Price</span>
+                            <span id="total-price" class="text-4xl font-extrabold text-brand-lime">$3 USD</span>
+                        </div>
+                        <a href="#contact" class="w-full sm:w-auto bg-brand-lime text-black font-bold px-6 py-3 rounded-xl hover:bg-brand-bright transition-all text-center">
+                            Claim This Quote
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Links Section -->
+    <section id="contact" class="py-24 bg-brand-gray/50 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12">
+                
+                <!-- Left Details -->
+                <div class="space-y-8">
+                    <div>
+                        <span class="text-brand-lime font-semibold text-sm uppercase tracking-wider">Get In Touch</span>
+                        <h2 class="text-3xl sm:text-5xl font-extrabold text-white mt-2">Let's Build Something Great</h2>
+                        <p class="text-gray-400 mt-4 leading-relaxed">
+                            Ready to start your new website or educational platform? Reach out directly or drop us a message!
+                        </p>
+                    </div>
+
+                    <!-- Contact Cards -->
+                    <div class="space-y-4">
+                        <!-- Email Card -->
+                        <div class="p-5 bg-brand-card rounded-2xl border border-white/10 flex items-center justify-between group hover:border-brand-lime/50 transition-all">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-brand-lime/10 rounded-xl flex items-center justify-center text-brand-lime text-xl">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-400">Direct Email</p>
+                                    <p class="text-white font-semibold text-sm sm:text-base">webcreators.ui@gmail.com</p>
+                                </div>
+                            </div>
+                            <button onclick="copyToClipboard('webcreators.ui@gmail.com', 'Email copied!')" class="text-xs bg-brand-black hover:bg-brand-lime hover:text-black text-gray-300 font-bold px-3 py-2 rounded-lg transition-all">
+                                Copy
+                            </button>
+                        </div>
+
+                        <!-- Instagram Card -->
+                        <a href="https://www.instagram.com/webcreators._ai?avpt=Zm8xa3BzeDQ0aHB5" target="_blank" rel="noopener noreferrer" class="p-5 bg-brand-card rounded-2xl border border-white/10 flex items-center justify-between group hover:border-brand-lime/50 transition-all">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-brand-lime/10 rounded-xl flex items-center justify-center text-brand-lime text-xl">
+                                    <i class="fab fa-instagram"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-400">Instagram</p>
+                                    <p class="text-white font-semibold text-sm sm:text-base">@webcreators._ai</p>
+                                </div>
+                            </div>
+                            <span class="text-xs bg-brand-black text-gray-300 group-hover:bg-brand-lime group-hover:text-black font-bold px-3 py-2 rounded-lg transition-all">
+                                Visit <i class="fas fa-external-link-alt ml-1"></i>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Form -->
+                <div class="bg-brand-card p-8 rounded-3xl border border-white/10 relative">
+                    <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-5">
+                        <h3 class="text-xl font-bold text-white mb-2">Send Us a Message</h3>
+                        
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 uppercase mb-2">Your Name</label>
+                            <input type="text" required placeholder="John Doe" class="w-full bg-brand-black border border-white/10 rounded-xl p-3.5 text-white placeholder-gray-600 focus:outline-none focus:border-brand-lime transition-all text-sm">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 uppercase mb-2">Your Email</label>
+                            <input type="email" required placeholder="john@example.com" class="w-full bg-brand-black border border-white/10 rounded-xl p-3.5 text-white placeholder-gray-600 focus:outline-none focus:border-brand-lime transition-all text-sm">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 uppercase mb-2">Project Interest</label>
+                            <select class="w-full bg-brand-black border border-white/10 rounded-xl p-3.5 text-white focus:outline-none focus:border-brand-lime transition-all text-sm">
+                                <option>Educational / LMS Site</option>
+                                <option>Custom Business Website</option>
+                                <option>Web Application</option>
+                                <option>Other Inquiry</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 uppercase mb-2">Message</label>
+                            <textarea rows="4" required placeholder="Tell us about your project vision..." class="w-full bg-brand-black border border-white/10 rounded-xl p-3.5 text-white placeholder-gray-600 focus:outline-none focus:border-brand-lime transition-all text-sm"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-brand-lime text-black font-extrabold text-base py-4 rounded-xl hover:bg-brand-bright transition-all shadow-lg shadow-brand-lime/20">
+                            Send Message
+                        </button>
+                    </form>
+
+                    <!-- Success Alert Message -->
+                    <div id="form-alert" class="hidden absolute inset-0 bg-brand-card/95 backdrop-blur-md rounded-3xl flex flex-col items-center justify-center p-8 text-center z-10">
+                        <div class="w-16 h-16 bg-brand-lime/20 rounded-full flex items-center justify-center text-brand-lime text-3xl mb-4">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Message Sent!</h3>
+                        <p class="text-gray-400 text-sm mb-6">Thank you for contacting WebCreators. We will get back to you shortly at your email.</p>
+                        <button onclick="resetForm()" class="bg-brand-lime text-black font-bold px-6 py-2.5 rounded-xl text-sm">
+                            Send Another Message
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-black border-t border-white/10 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 bg-brand-lime rounded-xl flex items-center justify-center p-1.5 shadow-sm">
+                    <svg viewBox="0 0 400 400" class="w-full h-full fill-black shape-rendering-geometricPrecision">
+                        <path d="M 89,119 L 125,106 L 156,193 L 200,106 L 243,193 L 275,106 L 311,119 L 250,294 L 200,195 L 150,294 Z" />
+                    </svg>
+                </div>
+                <span class="text-lg font-black text-white">WebCreators</span>
+            </div>
+
+            <p class="text-xs text-gray-500 text-center">
+                &copy; 2026 WebCreators. All Rights Reserved. Founded August 20, 2026.
+            </p>
+
+            <div class="flex items-center gap-4 text-gray-400">
+                <a href="mailto:webcreators.ui@gmail.com" class="hover:text-brand-lime transition-colors" aria-label="Email WebCreators">
+                    <i class="fas fa-envelope text-lg"></i>
+                </a>
+                <a href="https://www.instagram.com/webcreators._ai?avpt=Zm8xa3BzeDQ0aHB5" target="_blank" rel="noopener noreferrer" class="hover:text-brand-lime transition-colors" aria-label="Instagram Profile">
+                    <i class="fab fa-instagram text-lg"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-6 right-6 bg-brand-lime text-black font-bold px-5 py-3 rounded-xl shadow-2xl transition-all duration-300 transform translate-y-24 opacity-0 z-50 flex items-center gap-2 pointer-events-none">
+        <i class="fas fa-info-circle"></i>
+        <span id="toast-text">Notification</span>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking menu items
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Quiz State Logic for EdTech Section
+        const quizData = [
+            {
+                topic: "Web Technology Quiz",
+                question: "What does responsive web design ensure?",
+                options: [
+                    "A. The website adapts seamlessly to all screen sizes (mobile, tablet, desktop)",
+                    "B. The site only works on desktop monitors",
+                    "C. It increases loading time significantly"
+                ],
+                correct: 0,
+                explain: "Correct! Responsive design makes websites usable and beautiful on all screen sizes."
+            },
+            {
+                topic: "E-Learning Platforms",
+                question: "Which feature is essential for an interactive EdTech site?",
+                options: [
+                    "A. Static non-interactive PDF files only",
+                    "B. Progress tracking, video lessons & quizzes",
+                    "C. Disabling all student interaction"
+                ],
+                correct: 1,
+                explain: "Spot on! Progress tracking and interactive quizzes keep learners engaged."
+            }
+        ];
+
+        let currentQuizIndex = 0;
+
+        function loadQuizQuestion() {
+            const current = quizData[currentQuizIndex];
+            document.getElementById('quiz-topic').innerText = current.topic;
+            document.getElementById('quiz-progress').innerText = `Question ${currentQuizIndex + 1} of ${quizData.length}`;
+            document.getElementById('quiz-question').innerText = current.question;
+
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+            
+            current.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-4 rounded-xl bg-brand-black border border-white/10 hover:border-brand-lime/50 text-gray-200 transition-all font-medium text-sm flex items-center justify-between";
+                btn.onclick = () => checkAnswer(idx);
+                btn.innerHTML = `<span>${opt}</span><i class="far fa-circle text-gray-500"></i>`;
+                optionsContainer.appendChild(btn);
+            });
+
+            const feedback = document.getElementById('quiz-feedback');
+            feedback.classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+        }
+
+        function checkAnswer(index) {
+            const feedback = document.getElementById('quiz-feedback');
+            const current = quizData[currentQuizIndex];
+            feedback.classList.remove('hidden', 'bg-red-500/20', 'text-red-400', 'bg-brand-lime/20', 'text-brand-lime');
+
+            if (index === current.correct) {
+                feedback.classList.add('bg-brand-lime/20', 'text-brand-lime');
+                feedback.innerHTML = `<i class="fas fa-check-circle mr-2"></i> ${current.explain}`;
+                if(currentQuizIndex < quizData.length - 1) {
+                    document.getElementById('next-btn').classList.remove('hidden');
+                }
+            } else {
+                feedback.classList.add('bg-red-500/20', 'text-red-400');
+                feedback.innerHTML = `<i class="fas fa-times-circle mr-2"></i> Incorrect. Try again!`;
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuizIndex < quizData.length - 1) {
+                currentQuizIndex++;
+                loadQuizQuestion();
+            }
+        }
+
+        // Cost Calculator Logic
+        let basePrice = 3;
+
+        function setProjectType(type, price) {
+            basePrice = price;
+            document.querySelectorAll('.calc-type').forEach(btn => {
+                btn.classList.remove('border-brand-lime', 'bg-brand-lime/10');
+                btn.classList.add('border-white/10', 'bg-brand-black');
+            });
+
+            const activeBtn = document.getElementById(`btn-type-${type}`);
+            activeBtn.classList.remove('border-white/10', 'bg-brand-black');
+            activeBtn.classList.add('border-brand-lime', 'bg-brand-lime/10');
+
+            calculateTotal();
+        }
+
+        function calculateTotal() {
+            let total = basePrice;
+            const checkboxes = document.querySelectorAll('.calc-addon:checked');
+            checkboxes.forEach(cb => {
+                total += parseInt(cb.value);
+            });
+            document.getElementById('total-price').innerText = `$${total} USD`;
+        }
+
+        // Form Submit Handler
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            document.getElementById('form-alert').classList.remove('hidden');
+        }
+
+        function resetForm() {
+            document.getElementById('contact-form').reset();
+            document.getElementById('form-alert').classList.add('hidden');
+        }
+
+        // Copy Helper
+        function copyToClipboard(text, message) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(message);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toast-text');
+            toastText.innerText = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
